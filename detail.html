@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Detail Resep</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f8f8f8;
+    margin: 0;
+    padding: 0;
+  }
+
+  .detail-container {
+    max-width: 900px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 25px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  }
+
+  .back-btn {
+    display: inline-block;
+    margin-bottom: 20px;
+    padding: 10px 16px;
+    background: #ff7a00;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+
+  .back-btn:hover {
+    background: #e66e00;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    color: #333;
+  }
+
+  img {
+    width: 100%;
+    max-height: 420px;       /* PENTING: cegah kegedean */
+    object-fit: cover;
+    border-radius: 14px;
+    margin-bottom: 20px;
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #444;
+  }
+
+  @media (max-width: 600px) {
+    h1 {
+      font-size: 1.6rem;
+    }
+
+    img {
+      max-height: 280px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="detail-container">
+
+  <!-- BUTTON KEMBALI -->
+  <button class="back-btn" onclick="history.back()">← Kembali</button>
+
+  <h1 id="judul"></h1>
+  <img id="gambar" alt="">
+  <p id="deskripsi"></p>
+
+</div>
+
+<script>
+const dataResep = {
+  "nasi-goreng": {
+    judul: "Nasi Goreng",
+    gambar:  "foto makanan/nasi goreng.jpeg",
+    deskripsi: `
+Bahan-bahan:
+• 1 piring nasi putih
+• 1 butir telur
+• 2 siung bawang putih (cincang)
+• 1 sdm kecap manis
+• Garam & lada secukupnya
+• Minyak goreng secukupnya
+
+Langkah-langkah:
+1. Panaskan minyak, tumis bawang putih hingga harum.
+2. Masukkan telur, orak-arik.
+3. Masukkan nasi, aduk rata.
+4. Tambahkan kecap manis, garam, dan lada.
+5. Masak sambil diaduk hingga nasi panas dan merata.
+6. Sajikan.
+`
+  },
+  "nasi-kebuli": {
+    judul: "Nasi Kebuli",
+    gambar:  "foto makanan/nasi kebuli.jpeg",
+    deskripsi:`
+Bahan-bahan:
+•	2 gelas beras
+•	500 gr ayam (potong)
+•	600 ml air / kaldu ayam
+•	200 ml santan
+•	3 siung bawang putih
+•	4 siung bawang merah
+•	1 batang serai (geprek)
+•	1 ruas jahe
+•	1 sdt ketumbar bubuk
+•	1/2 sdt jintan bubuk
+•	1/2 sdt kayu manis bubuk
+•	Garam & gula secukupnya
+•	Minyak secukupnya
+
+Langkah-langkah:
+1.	Cuci beras, tiriskan.
+2.	Haluskan bawang putih, bawang merah, dan jahe.
+3.	Tumis bumbu halus hingga harum, masukkan serai.
+4.	Masukkan ayam, aduk hingga berubah warna.
+5.	Masukkan beras, aduk rata.
+6.	Tuang air/kaldu dan santan.
+7.	Tambahkan ketumbar, jintan, kayu manis, garam, dan gula.
+8.	Masak hingga air menyusut, lalu kukus / aron hingga matang.
+9.	Sajikan hangat.
+`
+  },
+
+  "ramen": {
+    judul: "Ramen",
+    gambar:  "foto makanan/ramen.jpeg",
+    deskripsi: `
+Bahan-bahan:
+•	Mie ramen / mie telur
+•	600 ml kaldu ayam
+•	2 siung bawang putih
+•	1 sdm kecap asin
+•	1 sdt minyak wijen
+•	2 butir telur
+•	Daging ayam/pork slice (panggang/rebus)
+•	Daun bawang (iris)
+•	Nori (rumput laut)
+
+Langkah-langkah:
+1.	Rebus telur ±6–7 menit hingga setengah matang, belah dua.
+2.	Didihkan kaldu ayam, masukkan bawang putih.
+3.	Tambahkan kecap asin dan minyak wijen.
+4.	Masukkan mie ramen, masak ±3 menit.
+5.	Tata mie dan kuah di mangkuk.
+6.	Tambahkan telur, irisan daging, daun bawang, dan nori.
+7.	Sajikan hangat.
+`
+  },
+  "sate-taichan": {
+    judul: "Sate Taichan",
+    gambar: "foto makanan/sate taichan.jpeg",
+    deskripsi: `
+Bahan-bahan:
+•	500 gr dada ayam (potong dadu)
+•	Tusuk sate secukupnya
+•	1 jeruk nipis
+•	Garam & lada secukupnya
+•	Minyak secukupnya
+Bahan Sambal:
+•	10 cabai rawit
+•	2 siung bawang putih
+•	Garam secukupnya
+•	1–2 sdm air jeruk nipis
+•	Minyak panas secukupnya
+
+Langkah-langkah:
+1.	Tusuk ayam ke tusuk sate.
+2.	Lumuri ayam dengan jeruk nipis, garam, dan lada.
+3.	Bakar sate hingga matang dan sedikit kecokelatan.
+4.	Haluskan cabai dan bawang putih, beri garam.
+5.	Siram sambal dengan minyak panas.
+6.	Tambahkan air jeruk nipis, aduk rata.
+7.	Sajikan sate dengan sambal taichan.
+`
+  },
+  "opor": {
+    judul: "Opor",
+    gambar: "foto makanan/opor.jpeg",
+    deskripsi:`
+ Bahan-bahan:
+•	500 gr ayam (potong-potong)
+•	400 ml santan
+•	2 siung bawang putih
+•	3 siung bawang merah
+•	1 sdt ketumbar bubuk
+•	1 lembar daun salam
+•	1 batang serai (geprek)
+•	Garam & gula secukupnya
+•	Minyak secukupnya
+
+Langkah-langkah:
+1.	Haluskan bawang putih dan bawang merah.
+2.	Tumis bumbu halus hingga harum.
+3.	Masukkan daun salam dan serai.
+4.	Masukkan ayam, aduk hingga berubah warna.
+5.	Tuang santan, beri garam dan gula.
+6.	Masak dengan api kecil hingga ayam matang dan kuah mengental.
+7.	Sajikan hangat.
+`
+  },
+  "pindang-patin": {
+    judul: "Pindang Patin",
+    gambar: "foto makanan/pindang patin.jpeg",
+    deskripsi: `
+    Bahan-bahan:
+•	500 gr ikan patin (potong-potong)
+•	800 ml air
+•	3 siung bawang merah
+•	2 siung bawang putih
+•	2 buah cabai merah (iris, opsional)
+•	1 ruas kunyit (geprek / iris)
+•	1 ruas jahe (geprek)
+•	1 batang serai (geprek)
+•	2 lembar daun salam
+•	1 sdm air asam jawa
+•	Garam & gula secukupnya
+
+Langkah-langkah:
+1.	Didihkan air dalam panci.
+2.	Masukkan bawang merah, bawang putih, kunyit, jahe, serai, dan daun salam.
+3.	Masukkan ikan patin, masak hingga ikan matang.
+4.	Tambahkan cabai, air asam jawa, garam, dan gula.
+5.	Masak ±5 menit hingga bumbu meresap.
+6.	Koreksi rasa, angkat, dan sajikan.
+`
+  },
+  "sop-buntut": {
+    judul: "Sop Buntut",
+    gambar: "foto makanan/sop buntut.jpeg",
+    deskripsi: `
+    Bahan-bahan:
+•	500 gr buntut sapi
+•	1,5 liter air
+•	3 siung bawang putih
+•	1/2 buah bawang bombay
+•	1 ruas jahe (geprek)
+•	1 batang daun bawang (potong)
+•	1 buah wortel (iris)
+•	1 buah kentang (potong)
+•	Garam & lada secukupnya
+•	Minyak secukupnya
+
+Langkah-langkah:
+1.	Rebus buntut sapi hingga empuk, angkat dan sisihkan.
+2.	Tumis bawang putih dan bawang bombay hingga harum.
+3.	Masukkan tumisan ke air rebusan buntut.
+4.	Masukkan jahe, wortel, dan kentang.
+5.	Masak hingga sayur empuk.
+6.	Bumbui dengan garam dan lada.
+7.	Masukkan daun bawang, masak sebentar.
+8.	Sajikan hangat.
+`
+  },
+  "rendang": {
+    judul: "Rendang",
+    gambar: "foto makanan/rendang.jpeg",
+    deskripsi:`
+     Bahan-bahan:
+•	500 gr daging sapi (potong)
+•	500 ml santan
+•	4 siung bawang merah
+•	2 siung bawang putih
+•	2 buah cabai merah
+•	1 ruas jahe
+•	1 ruas lengkuas
+•	1 batang serai (geprek)
+•	Garam & gula secukupnya
+•	Minyak secukupnya
+
+Langkah-langkah:
+1.	Haluskan bawang merah, bawang putih, cabai, jahe, dan lengkuas.
+2.	Tumis bumbu halus hingga harum.
+3.	Masukkan serai dan daging, aduk hingga daging berubah warna.
+4.	Tuang santan, beri garam dan gula.
+5.	Masak dengan api kecil sambil diaduk sesekali.
+6.	Masak hingga kuah menyusut dan bumbu mengental (±1–2 jam).
+7.	Angkat dan sajikan.
+`
+  },
+  "gudeg-nangka": {
+    judul: "Gudeg Nangka",
+    gambar: "foto makanan/gedeg.jpeg",
+    deskripsi: `Bahan-bahan:
+•	500 gr nangka muda (potong)
+•	400 ml santan
+•	3 siung bawang merah
+•	2 siung bawang putih
+•	2 butir kemiri
+•	2 lembar daun salam
+•	1 cm lengkuas (geprek)
+•	1 sdm gula merah (serut)
+•	Garam secukupnya
+•	Air secukupnya
+
+Langkah-langkah:
+1.	Rebus nangka muda hingga agak empuk, tiriskan.
+2.	Haluskan bawang merah, bawang putih, dan kemiri.
+3.	Masukkan nangka ke panci, tambahkan bumbu halus.
+4.	Masukkan daun salam dan lengkuas.
+5.	Tuang santan dan sedikit air hingga nangka terendam.
+6.	Tambahkan gula merah dan garam.
+7.	Masak dengan api kecil hingga bumbu meresap dan kuah menyusut.
+8.	Koreksi rasa, angkat, dan sajikan.
+`
+  },
+  "udang-jimbaran": {
+    judul: "Udang Jimbaran",
+    gambar:"foto makanan/udang jimbaran.jpeg",
+    deskripsi: `
+    Bahan-bahan:
+•	500 gr udang (bersihkan, belah punggung)
+•	3 siung bawang putih
+•	5 butir bawang merah
+•	3 buah cabai merah
+•	2 sdm saus tomat
+•	1 sdm saus sambal
+•	1 sdm kecap manis
+•	1 sdt air jeruk nipis
+•	Garam & gula secukupnya
+•	Minyak secukupnya
+
+Langkah-langkah:
+1.	Lumuri udang dengan air jeruk nipis dan sedikit garam.
+2.	Haluskan bawang putih, bawang merah, dan cabai.
+3.	Tumis bumbu halus hingga harum.
+4.	Masukkan saus tomat, saus sambal, dan kecap manis.
+5.	Masukkan udang, aduk hingga berubah warna.
+6.	Masak ±5 menit sampai bumbu meresap.
+7.	Koreksi rasa, angkat, dan sajikan.
+`
+  },
+  "pisang-goreng": {
+    judul: "Pisang Goreng",
+    gambar: "foto makanan/pisang goreng.jpeg",
+    deskripsi: `Bahan-bahan Pisang Goreng:
+•	5 buah pisang (kepok / raja / uli)
+•	5 sdm tepung terigu
+•	1 sdm gula
+•	Sejumput garam
+•	Air secukupnya
+•	Minyak goreng
+
+Langkah-langkah:
+1.	Kupas dan belah pisang.
+2.	Campur tepung, gula, garam, dan air sampai adonan kental.
+3.	Celupkan pisang ke adonan.
+4.	Goreng dalam minyak panas hingga kuning keemasan.
+5.	Angkat dan tiriskan.
+`
+  },
+  "kentang-goreng": {
+    judul: "Kentang Goreng 🍟",
+    gambar: "foto makanan/kentang goreng.jpeg",
+    deskripsi: `
+    Bahan: 
+•	Kentang secukupnya
+•	Garam secukupnya
+•	Minyak goreng
+
+Langkah-langkah:
+1.	Kupas kentang, potong memanjang.
+2.	Cuci bersih, tiriskan.
+3.	Panaskan minyak.
+4.	Goreng kentang hingga kuning keemasan.
+5.	Angkat, taburi garam.
+6.	Sajikan.
+`
+  },
+  "cireng": {
+    judul: "Cireng",
+    gambar: "foto makanan/cireng.jpeg",
+    deskripsi: `Bahan-bahan:
+•	150 gr tepung tapioka
+•	2 siung bawang putih (haluskan)
+•	1/2 sdt garam
+•	1/2 sdt kaldu bubuk
+•	150 ml air panas
+•	Minyak goreng secukupnya
+
+Langkah-langkah:
+1.	Campur tepung tapioka, bawang putih, garam, dan kaldu bubuk.
+2.	Tuang air panas sedikit demi sedikit, aduk sampai bisa dipulung.
+3.	Ambil adonan, bentuk pipih kecil.
+4.	Goreng dalam minyak panas dengan api kecil.
+5.	Goreng hingga cireng mengembang dan bagian luar kering.
+6.	Angkat dan sajikan.
+`
+  },
+  "risol": {
+    judul: "Risol",
+    gambar: "foto makanan/risol.jpeg",
+    deskripsi: `
+    Bahan-bahan:
+•	10 lembar kulit risol / kulit lumpia
+•	1 buah wortel (serut)
+•	1 genggam kol (iris tipis)
+•	2 siung bawang putih (cincang)
+•	Garam & lada secukupnya
+•	Tepung terigu + air (untuk perekat)
+•	Minyak goreng secukupnya
+
+Langkah-langkah:
+1.	Tumis bawang putih hingga harum.
+2.	Masukkan wortel dan kol, beri garam & lada, masak sebentar, angkat.
+3.	Ambil kulit risol, isi dengan tumisan sayur.
+4.	Gulung dan rekatkan dengan larutan tepung.
+5.	Goreng dalam minyak panas hingga kuning keemasan.
+6.	Angkat dan sajikan.
+`
+  },
+  "pempek": {
+    judul: "Pempek",
+    gambar: "foto makanan/pempek.jpeg",
+    deskripsi: `Bahan-bahan:
+•	250 gr ikan tenggiri halus (bisa ganti ikan lain)
+•	250 gr tepung tapioka
+•	150 ml air
+•	1 butir telur
+•	2 siung bawang putih (halus)
+•	Garam secukupnya
+Bahan Kuah Cuko (opsional simpel):
+•	200 ml air
+•	2 sdm gula merah
+•	2 sdm cuka
+•	Cabai halus (sesuai selera)
+•	Garam secukupnya
+
+Langkah-langkah:
+1.	Campur ikan, bawang putih, telur, garam, dan air, aduk rata.
+2.	Masukkan tepung tapioka sedikit demi sedikit, aduk sampai bisa dibentuk.
+3.	Bentuk adonan sesuai selera.
+4.	Rebus pempek dalam air mendidih hingga mengapung, angkat dan tiriskan.
+5.	Goreng pempek hingga kecokelatan.
+6.	Sajikan dengan kuah cuko.
+`
+  },
+  "martabak-manis": {
+    judul: "Martabak-manis",
+    gambar: "foto makanan/martabak manis.jpeg",
+    deskripsi: `
+    Bahan - bahan:
+•	1 gelas tepung terigu
+•	2 sdm gula pasir
+•	1 butir telur
+•	1 gelas air
+•	½ sdt baking powder
+•	Margarin secukupnya
+•	Topping sesuai selera (meses/keju/susu)
+
+ Langkah-langkah:
+1. Campur semua bahan (kecuali margarin & topping), aduk sampai rata.
+2. Panaskan teflon, olesi margarin.
+3. Tuang adonan, masak api kecil sampai muncul lubang-lubang.
+4. Taburi gula, tutup teflon sampai matang.
+5. Angkat, oles margarin, beri topping, lipat.
+`
+  },
+  "sempol": {
+    judul: "Sempol",
+    gambar: "foto makanan/sempol.jpeg",
+    deskripsi: `
+    Bahan-bahan:
+•	250 gram ayam giling (atau ayam cincang halus)
+•	5 sdm tepung tapioka
+•	2 siung bawang putih (haluskan)
+•	1 batang daun bawang (iris tipis)
+•	1 butir telur
+•	Garam & kaldu bubuk secukupnya
+•	Lada secukupnya
+•	Tusuk sate secukupnya
+
+Langkah-langkah:
+1. Campur ayam, tepung tapioka, bawang putih, daun bawang, telur, dan bumbu. Aduk rata.
+2. Didihkan air, ambil adonan, bentuk lonjong di tusuk sate.
+3. Rebus sempol sampai mengapung, angkat dan tiriskan.
+4. Celupkan sempol ke telur kocok.
+5. Goreng hingga kuning keemasan, angkat.
+`
+  },
+  "piscok": {
+    judul: "Piscok",
+    gambar: "foto makanan/piscok.jpeg",
+    deskripsi: `
+    Bahan-bahan:
+•	Pisang (pisang kepok / raja)
+•	Kulit lumpia
+•	Cokelat batang / meses
+•	Minyak goreng
+
+Langkah-langkah:
+1.	Kupas pisang, belah dua jika besar.
+2.	Letakkan pisang di atas kulit lumpia.
+3.	Tambahkan cokelat atau meses.
+4.	Gulung dan lipat kulit lumpia hingga rapat.
+5.	Goreng dalam minyak panas sampai kecokelatan.
+6.	Angkat dan sajikan.
+`
+  },
+  "tahu-walik": {
+    judul: "Tahu Walik",
+    gambar: "foto makanan/tahu walik.jpeg",
+    deskripsi: `
+     Bahan-bahan:
+•	10 buah tahu pong / tahu kopong
+•	150 gram ayam giling
+•	5 sdm tepung tapioka
+•	2 siung bawang putih (haluskan)
+•	1 batang daun bawang (iris tipis)
+•	Garam & kaldu bubuk secukupnya
+•	Lada secukupnya
+
+Cara Membuat:
+1. Belah tahu menjadi dua, lalu *balik bagian dalam ke luar* (walik).
+2. Campur ayam, tepung tapioka, bawang putih, daun bawang, dan bumbu. Aduk rata.
+3. Isi tahu dengan adonan ayam secukupnya.
+4. Panaskan minyak, goreng tahu walik dengan api sedang hingga kecokelatan.
+5. Angkat dan tiriskan.
+`
+  },
+  "kroket-kentang": {
+    judul: "Kroket kentang",
+    gambar: "foto makanan/kroket kentang.jpeg",
+    deskripsi: `
+    Bahan-bahan:
+•	500 gr kentang
+•	1 butir telur
+•	2 siung bawang putih (haluskan)
+•	Garam & lada secukupnya
+•	Tepung panir / tepung roti secukupnya
+•	Minyak goreng secukupnya
+
+Langkah-langkah:
+1.	Kupas dan rebus kentang hingga empuk, lalu haluskan.
+2.	Campur kentang dengan bawang putih, garam, lada, dan telur.
+3.	Bentuk adonan sesuai selera.
+4.	Gulingkan ke tepung panir.
+5.	Goreng dalam minyak panas hingga keemasan.
+6.	Angkat dan sajikan.
+`
+  },
+  "mochi-strawbery": {
+    judul: "Mochi Strawbery",
+    gambar: "foto makanan/mochi.jpeg",
+    deskripsi: `
+    Bahan-bahan:
+•	100 gr tepung ketan
+•	2 sdm gula pasir
+•	150 ml air
+•	Tepung maizena (sangrai, untuk taburan)
+•	Strawberry segar (potong kecil)
+•	Selai strawberry / cokelat (opsional, isian)
+
+Langkah-langkah:
+1.	Campur tepung ketan, gula, dan air hingga rata.
+2.	Kukus adonan ±15 menit sampai matang dan kenyal.
+3.	Taburi alas dengan maizena sangrai.
+4.	Ambil adonan, pipihkan.
+5.	Isi dengan strawberry dan selai.
+6.	Tutup dan bulatkan.
+7.	Taburi lagi dengan maizena agar tidak lengket.
+`
+  },
+  "tiramisu": {
+    judul: "Tiramisu",
+    gambar: "foto makanan/tiramisu.jpeg",
+    deskripsi: `
+    Bahan-bahan:
+•	200 gr biskuit ladyfinger / biskuit marie
+•	250 gr keju mascarpone (atau cream cheese)
+•	200 ml whipped cream cair
+•	2 sdm gula halus
+•	1 gelas kopi hitam (dingin)
+•	Bubuk cokelat / cokelat parut secukupnya
+
+Langkah-langkah:
+1.	Kocok whipped cream dan gula hingga mengembang.
+2.	Masukkan mascarpone, aduk rata.
+3.	Celupkan biskuit ke kopi sebentar.
+4.	Susun biskuit di wadah.
+5.	Tuang krim di atasnya.
+6.	Ulangi susunan hingga habis.
+7.	Taburi bubuk cokelat di atasnya.
+8.	Dinginkan di kulkas ±2 jam.
+9.	Sajikan.
+`
+  },
+  "cream-brule": {
+    judul: "Cream Brule",
+    gambar: "foto makanan/cream brule.jpeg",
+    deskripsi: `
+    Bahan-bahan:
+•	250 ml susu cair / whipping cream
+•	2 butir kuning telur
+•	2 sdm gula pasir
+•	1/2 sdt vanili
+•	Gula pasir secukupnya (untuk topping)
+
+Langkah-langkah:
+1.	Panaskan susu/cream dengan api kecil (jangan sampai mendidih), sisihkan.
+2.	Kocok kuning telur, gula, dan vanili hingga tercampur.
+3.	Tuang susu hangat sedikit demi sedikit sambil diaduk.
+4.	Saring adonan, lalu tuang ke cup tahan panas.
+5.	Kukus ±25–30 menit sampai set.
+6.	Dinginkan, lalu taburi gula di atasnya.
+7.	Bakar permukaan gula dengan torch / api kompor hingga karamel.
+8.	Sajikan.
+`
+  },
+  "brownis-ice-cream": {
+    judul: "Brownis Ice Cream",
+    gambar: "foto makanan/broe es cream.jpeg",
+    deskripsi: `
+    Bahan-bahan:
+•	1 kotak brownies cokelat (bisa brownies kukus / panggang siap pakai)
+•	Ice cream cokelat / vanilla secukupnya
+•	Cokelat meses / saus cokelat (opsional)
+
+Langkah-langkah:
+1.	Potong brownies sesuai selera.
+2.	Letakkan brownies di piring atau cup.
+3.	Ambil ice cream, taruh di atas brownies.
+4.	Tambahkan meses atau saus cokelat jika suka.
+5.	Sajikan langsung.
+`
+  },
+  "cheesecake": {
+    judul: "Cheesecake",
+    gambar: "foto makanan/cheescake.jpeg",
+    deskripsi: `Bahan-bahan:
+•	200 gr biskuit (Marie / Regal)
+•	100 gr margarin (lelehkan)
+•	200 gr keju cream
+•	100 ml whipped cream cair
+•	2 sdm gula halus
+•	1 sdt air jeruk nipis / lemon (opsional)
+
+Langkah-langkah:
+1.	Hancurkan biskuit, campur dengan margarin leleh.
+2.	Tekan biskuit ke dasar loyang, ratakan.
+3.	Kocok keju cream, gula, dan air jeruk hingga lembut.
+4.	Tuang whipped cream, aduk rata.
+5.	Tuang adonan ke atas biskuit.
+6.	Simpan di kulkas ±3–4 jam sampai set.
+7.	Sajikan.
+`
+  },
+  "apple-pie": {
+    judul: "Apple Pie",
+    gambar: "foto makanan/apel pie.jpeg",
+    deskripsi: `
+    Bahan-bahan:
+•	3 buah apel (kupas, iris tipis)
+•	2 lembar kulit puff pastry / pie siap pakai
+•	2 sdm gula pasir
+•	1 sdt kayu manis bubuk
+•	1 sdt air jeruk nipis
+•	1 sdm mentega
+•	1 butir kuning telur (olesan, opsional)
+
+Langkah-langkah:
+1.	Tumis apel dengan mentega hingga agak layu.
+2.	Tambahkan gula, kayu manis, dan air jeruk nipis, aduk rata. Angkat.
+3.	Letakkan 1 lembar pastry di loyang.
+4.	Isi dengan apel tumis.
+5.	Tutup dengan lembar pastry lainnya, rapikan pinggirnya.
+6.	Oles atasnya dengan kuning telur (opsional).
+7.	Panggang suhu 180°C selama ±25–30 menit hingga kecokelatan.
+8.	Angkat dan sajikan.
+`
+  },
+  "pudding-caramel": {
+    judul: "Pudding Caramel",
+    gambar: "foto makanan/puding caramel.jpeg",
+    deskripsi: `
+    Bahan-bahan:
+•	5 sdm gula pasir
+•	2 sdm air
+•	1 sachet agar-agar plain
+•	500 ml susu cair
+•	3 sdm gula pasir
+•	1 butir telur
+•	½ sdt vanili	
+
+Cara membuat : 
+1. Masak gula + air hingga menjadi karamel, tuang ke cetakan.
+2. Campur susu, agar-agar, gula, vanili, dan telur, aduk rata.
+3. Masak campuran sambil diaduk hingga mendidih.
+4. Tuang adonan ke cetakan berisi karamel.
+5. Dinginkan sampai mengeras, lalu keluarkan dari cetakan.
+`
+  },
+  "baklava": {
+    judul: "Baklava",
+    gambar: "foto makanan/baklava.jpeg",
+    deskripsi:`
+    Bahan-bahan:
+•	Kulit lumpia (sebagai pengganti phyllo)
+•	150 gr kacang tanah/kenari/almond (cincang)
+•	3 sdm margarin (lelehkan)
+•	3 sdm madu
+•	2 sdm gula
+•	2 sdm air
+•	1/2 sdt air jeruk nipis/lemon
+
+Langkah-langkah:
+1.	Campur kacang cincang dengan 1 sdm madu.
+2.	Susun 1 lembar kulit lumpia, olesi margarin.
+3.	Taburi campuran kacang, tutup lagi dengan kulit lumpia.
+4.	Ulangi susunan 3–4 lapis.
+5.	Potong bentuk kotak/segitiga.
+6.	Panggang 170°C ±20 menit hingga kecokelatan
+(atau goreng api kecil sampai renyah).
+7.	Rebus gula, air, sisa madu, dan air jeruk nipis hingga agak kental.
+8.	Siram saus madu ke baklava selagi hangat.
+9.	Sajikan.
+`
+  },
+  "pancake": {
+    judul: "Pancake",
+    gambar:  "foto makanan/pancake.jpeg",
+    deskripsi: `
+    Bahan-bahan:
+•	1 butir telur
+•	125 ml susu cair
+•	150 gram tepung terigu protein sedang
+•	2 sdm gula pasir
+•	2 sdm mentega/margarin (lelehkan)
+•	1 sdt baking powder
+•	¼ sdt garam
+•	½ sdt vanili
+•	100 gram stroberi segar
+•	100 gram anggur segar
+•	2 sdm madu / gula cair / sirup maple
+•	1 sdt air jeruk nipis atau lemon (opsional)
+
+Cara membuat : 
+Langkah singkat membuat pancake + topping stroberi & anggur:
+1. Kocok telur + gula.
+2. Masukkan susu & mentega leleh, aduk.
+3. Tambahkan tepung, baking powder, garam, vanili, aduk halus.
+4. Panaskan teflon, tuang adonan, masak sampai bergelembung, balik hingga matang.
+5. Potong stroberi & anggur, campur dengan madu.
+6. Sajikan pancake dengan topping buah.
+`
+  },
+  "pannacota-strawbery": {
+    judul: "Pannacota Strawbery",
+    gambar: "foto makanan/pannacota.jpeg",
+    deskripsi: `
+    Bahan-bahan:
+Panna cotta:
+•	200 ml susu cair
+•	100 ml whipping cream (opsional, bisa diganti susu)
+•	2 sdm gula
+•	1 sdt bubuk agar / gelatin bubuk
+Saus strawberry:
+•	5–6 buah strawberry
+•	1 sdm gula
+•	Sedikit air
+
+Langkah-langkah:
+1.	Campur susu, whipping cream, gula, dan agar.
+2.	Masak sambil diaduk hingga mendidih.
+3.	Tuang ke cetakan, dinginkan sampai set.
+4.	Blender/hancurkan strawberry dengan gula dan sedikit air.
+5.	Masak saus strawberry sebentar sampai agak kental.
+6.	Tuang saus di atas panna cotta.
+7.	Sajikan dingin.
+`
+  },
+  
+};
+
+
+const params = new URLSearchParams(window.location.search);
+const resep = params.get("resep");
+
+if (dataResep[resep]) {
+  document.getElementById("judul").innerText = dataResep[resep].judul;
+  document.getElementById("gambar").src = dataResep[resep].gambar;
+  document.getElementById("gambar").alt = dataResep[resep].judul;
+  document.getElementById("deskripsi").innerText = dataResep[resep].deskripsi;
+} else {
+  document.querySelector(".detail-container").innerHTML = 
+    "<h2>Resep tidak ditemukan 😥</h2>";
+}
+</script>
+
+</body>
+</html>
